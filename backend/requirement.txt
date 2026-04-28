@@ -1,0 +1,6 @@
+flask
+flask-cors
+cassandra-driver
+pandas
+scikit-learn
+numpy

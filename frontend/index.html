@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Music Streaming Analytics — BDA AAT</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">🎵 MusicBDA</div>
+    <nav>
+      <button class="nav-btn active" data-page="overview">Overview</button>
+      <button class="nav-btn" data-page="genres">Genre Analysis</button>
+      <button class="nav-btn" data-page="mood">Mood & Features</button>
+      <button class="nav-btn" data-page="patterns">Listening Patterns</button>
+      <button class="nav-btn" data-page="predict">Popularity Predictor</button>
+      <button class="nav-btn" data-page="toptracks">Top Tracks</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <!-- OVERVIEW PAGE -->
+    <div id="overview" class="page active">
+      <h1>Music Streaming Analytics</h1>
+      <p class="subtitle">Big Data Analysis using Hadoop MapReduce + Apache Cassandra — 114,000 tracks</p>
+      <div class="cards" id="overview-cards"></div>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Top 10 Genres by Popularity</h3>
+          <canvas id="overviewGenreChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Top 10 Artists by Avg Popularity</h3>
+          <canvas id="overviewArtistChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENRE PAGE -->
+    <div id="genres" class="page">
+      <h1>Genre Analysis</h1>
+      <p class="subtitle">Processed via Hadoop MapReduce — stored in Cassandra genre_stats table</p>
+      <div class="chart-box full">
+        <h3>All Genres — Average Popularity (Hadoop Output)</h3>
+        <canvas id="allGenresChart"></canvas>
+      </div>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Top 10 Genres — Audio Feature Radar</h3>
+          <canvas id="radarChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Danceability vs Popularity by Genre</h3>
+          <canvas id="genreDanceChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOOD PAGE -->
+    <div id="mood" class="page">
+      <h1>Mood & Audio Features</h1>
+      <p class="subtitle">Valence × Energy quadrant analysis — classified and stored in Cassandra</p>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Mood Distribution</h3>
+          <canvas id="moodPieChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Avg Popularity per Mood</h3>
+          <canvas id="moodPopChart"></canvas>
+        </div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Feature Correlation with Popularity</h3>
+          <canvas id="corrChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Valence vs Energy (600 track sample)</h3>
+          <canvas id="scatterChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERNS PAGE -->
+    <div id="patterns" class="page">
+      <h1>Listening Patterns</h1>
+      <p class="subtitle">How people listen — duration, keys, tempo and more</p>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Song Duration Distribution</h3>
+          <canvas id="durChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Musical Key Distribution</h3>
+          <canvas id="keyChart"></canvas>
+        </div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-box">
+          <h3>Major vs Minor Mode</h3>
+          <canvas id="modeChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>Explicit vs Non-Explicit Popularity</h3>
+          <canvas id="explicitChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTOR PAGE -->
+    <div id="predict" class="page">
+      <h1>Song Popularity Predictor</h1>
+      <p class="subtitle">Random Forest ML model trained on 114K tracks — accuracy shown below</p>
+      <div class="predict-layout">
+        <div class="sliders-box">
+          <div class="slider-group" id="sliders"></div>
+          <button onclick="runPrediction()" class="predict-btn">Predict Popularity</button>
+        </div>
+        <div class="result-box" id="result-box">
+          <div class="result-icon" id="result-icon">🎵</div>
+          <div class="result-score" id="result-score">--</div>
+          <div class="result-label" id="result-label">Adjust sliders and click predict</div>
+          <div class="result-conf" id="result-conf"></div>
+        </div>
+      </div>
+      <div class="chart-box" style="margin-top:24px">
+        <h3>Feature Importance (what makes a song popular)</h3>
+        <canvas id="importanceChart"></canvas>
+      </div>
+    </div>
+
+    <!-- TOP TRACKS PAGE -->
+    <div id="toptracks" class="page">
+      <h1>Top Tracks</h1>
+      <p class="subtitle">Most popular tracks queried from Cassandra tracks table</p>
+      <div class="table-wrap">
+        <table id="tracks-table">
+          <thead>
+            <tr><th>#</th><th>Track</th><th>Artist</th><th>Genre</th><th>Popularity</th><th>Danceability</th><th>Energy</th><th>Valence</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
