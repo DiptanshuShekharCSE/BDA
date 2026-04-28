@@ -1,5 +1,4 @@
 dataset.csv
 *.csv
-spark_results/
 node_modules/
 .env
